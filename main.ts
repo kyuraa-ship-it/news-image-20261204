@@ -371,22 +371,27 @@ function picChip(x: number, y: number): void {
   line(x + 77, y + 75, x + 88, y + 86, 4.4, RED);
 }
 
-function picGaia(x: number, y: number): void {
-  // spiral galaxy of dots
-  const cx = x + 48, cy = y + 48;
-  disc(cx, cy, 7, GOLD);
-  disc(cx, cy, 3.6, CREAM);
-  for (let arm = 0; arm < 2; arm++)
-    for (let s = 0; s < 26; s++) {
-      const t = s / 26;
-      const ang = arm * Math.PI + t * 3.6;
-      const r = 6 + t * 34;
-      const jx = Math.sin(s * 12.9898) * 2.2, jy = Math.cos(s * 7.233) * 2.2;
-      disc(cx + Math.cos(ang) * r + jx, cy + Math.sin(ang) * r * 0.62 + jy, 2.6 - t * 1.1, s % 5 === 0 ? AMBER : NAVY2);
-    }
-  star(x + 16, y + 14, 5, GOLD);
-  star(x + 84, y + 20, 4, GOLD);
-  star(x + 78, y + 82, 4.6, GOLD);
+function picClipper(x: number, y: number): void {
+  // Jupiter with bands + red spot, Europa, Clipper riding its orbit arc
+  const cx = x + 58, cy = y + 56;
+  for (let s = 0; s <= 18; s++) {
+    const t = -2.95 + (s / 18) * 2.5;
+    disc(cx + Math.cos(t) * 43, cy + Math.sin(t) * 25, 1.7, NAVY2);
+  }
+  disc(cx, cy, 25, GOLD);
+  line(cx - 20, cy - 11, cx + 20, cy - 11, 5, CREAM);
+  line(cx - 23, cy, cx + 23, cy, 6, AMBER);
+  line(cx - 20, cy + 11, cx + 20, cy + 11, 5, CREAM);
+  disc(cx + 10, cy + 5, 5, RED);
+  disc(x + 17, y + 30, 8.5, CREAM);
+  ring(x + 17, y + 30, 8.5, 1.6, NAVY2);
+  line(x + 12, y + 26, x + 20, y + 32, 1.6, NAVY2);
+  line(x + 15, y + 35, x + 22, y + 28, 1.6, NAVY2);
+  poly([[x + 34, y + 30], [x + 40, y + 35], [x + 34, y + 40], [x + 28, y + 35]], 2, INK, true);
+  rect(x + 20, y + 33, 7, 4, NAVY2);
+  rect(x + 41, y + 33, 7, 4, NAVY2);
+  star(x + 84, y + 14, 4, GOLD);
+  star(x + 10, y + 66, 3.6, GOLD);
 }
 
 function picSarov(x: number, y: number): void {
@@ -409,8 +414,8 @@ function picSarov(x: number, y: number): void {
 interface Story { kick: string; head: string; body: string; pic: (x: number, y: number) => void; kc: RGBA }
 const STORIES: Story[] = [
   { kick: "EUROPE · WAR", kc: RED, pic: picKyiv,
-    head: "Russia strikes Kyiv mall and embassy",
-    body: "Eight killed, four at a shopping centre. A drone hit Germany's embassy; Berlin summoned Moscow's envoy." },
+    head: "Kyiv mourns 13 killed in strikes",
+    body: "Half-mast flags for 13 killed in two days of Russian strikes, four at the Obolon mall; Berlin summoned the envoy." },
   { kick: "VENEZUELA · POLITICS", kc: TEAL, pic: picVenezuela,
     head: "González returns home from exile",
     body: "He landed after Maduro's fall, greeted by María Corina Machado and crowds chanting “elections now”." },
@@ -420,9 +425,9 @@ const STORIES: Story[] = [
   { kick: "TECHNOLOGY · CHIPS", kc: GOLD, pic: picChip,
     head: "Trump defends Nvidia chief",
     body: "Senators grilled Jensen Huang over chips smuggled to China; the president backed him a day later." },
-  { kick: "SCIENCE · SPACE", kc: NAVY2, pic: picGaia,
-    head: "Gaia maps the Milky Way",
-    body: "Its sharpest Milky Way map yet reveals thousands of exoplanet candidates and 23 dormant black holes." },
+  { kick: "SCIENCE · SPACE", kc: NAVY2, pic: picClipper,
+    head: "Europa Clipper slingshots past Earth",
+    body: "NASA's probe swung 3,200 km over the Atlantic, stealing Earth's gravity for Jupiter's ocean moon Europa." },
   { kick: "RUSSIA · NUCLEAR", kc: RED, pic: picSarov,
     head: "Blast kills five at nuclear centre",
     body: "An explosives accident at Sarov killed five staff; officials say radiation levels are normal." },
