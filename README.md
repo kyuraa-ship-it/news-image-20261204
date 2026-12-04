@@ -6,10 +6,12 @@
 
 The World Today — Friday 4 December 2026 on one page. A deterministic
 front-page renderer (hand-rolled rasterizer and stroke font, 2x supersampled,
-PNG via node:zlib) that sums up the day's world news: the US jobs shock leads,
-with Kyiv strikes, González's return to Venezuela, a Gaza peacekeeping force,
-the Nvidia Senate fallout, Gaia's Milky Way map and the Sarov nuclear accident
-below, plus an "also today" ticker.
+PNG via node:zlib) that sums up the day's world news in 25 dated stories
+across 6 continents plus space, every one happened or first reported on
+4 December 2026 in some timezone: the US jobs shock leads, with Kyiv's day
+of mourning, the Hormuz mine claim, Papua's toll, González's return to
+Venezuela, the KOSPI plunge, India's rate hike, Sydney's 41°C heatwave, the
+Woolworths hack and Europa Clipper's Earth flyby among the grid below.
 
 ## Run it
 
