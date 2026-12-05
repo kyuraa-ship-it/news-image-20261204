@@ -490,14 +490,18 @@ const picNigeria: Pic = (x, y) => { // pay coin + deadline clock
   line(x + 6, y + 50, x + 30, y + 50, 2.2, SLATE);
 };
 
-const picSouthAfrica: Pic = (x, y) => { // trade bars rising
-  line(x + 8, y + 6, x + 8, y + 50, 2.2, SLATE);
-  line(x + 8, y + 50, x + 54, y + 50, 2.2, SLATE);
-  rect(x + 14, y + 36, 8, 14, SLATE);
-  rect(x + 26, y + 28, 8, 22, TEAL);
-  rect(x + 38, y + 18, 8, 32, GREEN);
-  poly([[x + 14, y + 32], [x + 30, y + 24], [x + 44, y + 12]], 3, GREEN);
-  poly([[x + 38, y + 10], [x + 46, y + 11], [x + 43, y + 19]], 3, GREEN);
+const picSouthAfrica: Pic = (x, y) => { // storm cloud, lightning, rain
+  disc(x + 20, y + 16, 9, SLATE);
+  disc(x + 32, y + 13, 11, SLATE);
+  disc(x + 43, y + 17, 8, SLATE);
+  rect(x + 12, y + 16, 39, 9, SLATE);
+  fillPoly([[x + 30, y + 26], [x + 22, y + 40], [x + 29, y + 40], [x + 24, y + 54], [x + 38, y + 37], [x + 30, y + 37]], AMBER);
+  for (let i = 0; i < 3; i++)
+    line(x + 12 + i * 6, y + 30, x + 9 + i * 6, y + 38, 2.2, BLUE);
+  for (let i = 0; i < 2; i++)
+    line(x + 44 + i * 6, y + 30, x + 41 + i * 6, y + 38, 2.2, BLUE);
+  line(x + 6, y + 54, x + 20, y + 54, 2.2, BLUE);
+  line(x + 40, y + 54, x + 54, y + 54, 2.2, BLUE);
 };
 
 const picNz: Pic = (x, y) => { // ballot box, recount
@@ -571,7 +575,7 @@ const STORIES: Story[] = [
   { cont: "NA", color: NA, kick: "N AMERICA · WASHINGTON · FRI", head: "Trump backs Nvidia's Huang",
     body: "Fri: 'nothing criminal' after Senate grilling on China chips.", pic: picChip },
   { cont: "AS", color: AS, kick: "ASIA · SEOUL · FRI", head: "KOSPI plunges 5.01% to 5,241.55",
-    body: "AI selloff Fri; Samsung -6.1%, SK hynix -6.3%. Nikkei -2.7%.", pic: picKospi },
+    body: "OpenAI miss; Samsung -6.1%, SK hynix -6.3%. Nikkei -2.7%.", pic: picKospi },
   { cont: "AS", color: AS, kick: "ASIA · MUMBAI · FRI", head: "India hikes rates to 6.00%",
     body: "RBI +50bp Fri, 5-1 vote; Oct inflation 6.09% over tolerance.", pic: picRbi },
   { cont: "AS", color: AS, kick: "ASIA · PYONGYANG · FRI", head: "Kim home after China visit",
@@ -579,7 +583,7 @@ const STORIES: Story[] = [
   { cont: "EU", color: EU, kick: "EUROPE · ROME · FRI", head: "24-hour strike stops Italy",
     body: "Flights and trains hit Fri; ~70,000 passengers affected.", pic: picItaly },
   { cont: "OC", color: OC, kick: "OCEANIA · SYDNEY · FRI", head: "Sydney bakes past 41°C",
-    body: "Airport 41.1C Fri; warmest night 25.5C since 2017; fire bans.", pic: picSydney },
+    body: "Airport 41.7C Fri; warmest night 25.5C since 2017; fire bans.", pic: picSydney },
   { cont: "OC", color: OC, kick: "OCEANIA · SYDNEY · FRI", head: "Hackers hit 14m Woolworths records",
     body: "Disclosed Fri; names, DOBs accessed. Cards, passwords safe.", pic: picWoolworths },
   { cont: "SA", color: SA, kick: "S AMERICA · MONTEVIDEO · FRI", head: "Mercosur meets amid rift",
@@ -588,16 +592,16 @@ const STORIES: Story[] = [
     body: "Officials confirm Fri: Thu gunpowder blast; radiation normal.", pic: picSarov },
   { cont: "AS", color: AS, kick: "ASIA · MANILA · FRI", head: "Duterte testifies; defence rests",
     body: "Manila Fri; verdict vote due 17 Dec. Father faces ICC trial.", pic: picDuterte },
-  { cont: "NA", color: NA, kick: "N AMERICA · MARKETS · FRI", head: "Bitcoin at 2-year low near $51k",
-    body: "Fri ~$51.7k; Coinbase 'Code Red' on quantum-computing fears.", pic: picBitcoin },
+  { cont: "NA", color: NA, kick: "N AMERICA · MARKETS · FRI", head: "Bitcoin breaks below $50k",
+    body: "Fri low $49,369; first below $50k since 2024 on quantum fears.", pic: picBitcoin },
   { cont: "SP", color: SP, kick: "SPACE · EARTH FLYBY · FRI PKT", head: "Clipper slingshots past Earth",
     body: "3,228 km flyby Thu 20:14 UTC = Fri in Asia; Jupiter 2030.", pic: picClipper },
   { cont: "EU", color: EU, kick: "EUROPE · BRUSSELS · FRI", head: "Summer extremes cost EU €112bn",
     body: "Study reported Fri; France hardest hit; food prices rising.", pic: picEuWeather },
   { cont: "AF", color: AF, kick: "AFRICA · ABUJA · FRI", head: "Nigeria pay deadline expires",
     body: "Labour Fri deadline; N70k transport pay pledged in 7 days.", pic: picNigeria },
-  { cont: "AF", color: AF, kick: "AFRICA · PRETORIA · FRI", head: "S Africa deficit near balance",
-    body: "Q3 gap R1.5bn vs R217bn; trade surplus R247bn, data Fri.", pic: picSouthAfrica },
+  { cont: "AF", color: AF, kick: "AFRICA · PRETORIA · FRI", head: "Storm warnings cover 8 provinces",
+    body: "SAWS Fri: severe storms, hail, gales; flood risk in east.", pic: picSouthAfrica },
   { cont: "OC", color: OC, kick: "OCEANIA · WELLINGTON · FRI", head: "NZ recounts could flip majority",
     body: "Started Fri; margins 81 and 173 votes. Coalition 65 of 130.", pic: picNz },
   { cont: "AS", color: AS, kick: "ASIA · DAMASCUS · FRI", head: "Syria mourns 4 officers",
