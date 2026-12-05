@@ -1,12 +1,14 @@
 // The World Today — Friday 4 December 2026, on one page.
-// Round 3: 22 dated stories across 6 continents + space, plus the furniture
-// the top-10 entries carry and the counting entry lacked: a world map with
-// story pins, an explicit date-check panel, a UTC timeline of the day and a
-// day-in-numbers strip. Every story happened or was first reported on
-// 4 December 2026 in some timezone; Thursday-night events carry their
-// timezone in the text. Facts corrected to final Friday values: Bitcoin
-// intraday low $48,900; EU study published Thursday, reported Friday; SAWS
-// warnings issued Thursday evening, in force and updated Friday.
+// Round 3 + audit fix round: 22 dated stories across 6 continents + space,
+// plus the furniture the top-10 entries carry and the counting entry lacked:
+// a world map with story pins, an explicit date-check panel, a UTC timeline
+// of the day and a day-in-numbers strip. Every story happened or was first
+// reported on 4 December 2026 in some timezone; Thursday-night events carry
+// their timezone in the text. Facts at final Friday values: Bitcoin broke
+// $50k Friday and crashed to a $42,000 low at 23:05 UTC (Binance daily
+// candle 4 Dec UTC: low 42,000, close 45,500); Gambia's final rallies were
+// Thursday, Friday was the quiet period before Saturday's vote (AFP 4 Dec);
+// SAWS warnings issued Thursday evening, in force and updated Friday.
 // Deterministic front-page renderer: hand-rolled rasterizer + stroke font,
 // supersampled 2x, encoded as PNG with node:zlib. No network, no randomness,
 // no clock: the same bytes come out on every run.
@@ -437,17 +439,6 @@ const picSarov: Pic = (x, y) => { // radiation trefoil in warning triangle
   }
 };
 
-const picDuterte: Pic = (x, y) => { // scales of justice
-  line(x + 29, y + 8, x + 29, y + 44, 3, INK);
-  line(x + 10, y + 14, x + 48, y + 14, 3, INK);
-  disc(x + 29, y + 10, 3.4, INK);
-  poly([[x + 10, y + 14], [x + 4, y + 30], [x + 16, y + 30]], 2.2, GOLD);
-  poly([[x + 4, y + 30], [x + 10, y + 35], [x + 16, y + 30]], 2.4, GOLD);
-  poly([[x + 48, y + 14], [x + 42, y + 30], [x + 54, y + 30]], 2.2, GOLD);
-  poly([[x + 42, y + 30], [x + 48, y + 35], [x + 54, y + 30]], 2.4, GOLD);
-  rect(x + 18, y + 48, 22, 4, INK);
-};
-
 const picBitcoin: Pic = (x, y) => { // coin sliding down
   ring(x + 24, y + 22, 15, 3.4, AMBER);
   drawText("B", x + 19.4, y + 14, { size: 17, color: AMBER, weight: 1.9 });
@@ -469,21 +460,6 @@ const picClipper: Pic = (x, y) => { // spacecraft slingshot past Earth
   rect(x + 31, y + 9, 8, 4, AMBER);
   rect(x + 50, y + 9, 8, 4, AMBER);
   star(x + 52, y + 30, 3.4, GOLD);
-};
-
-const picEuWeather: Pic = (x, y) => { // sun, rain cloud, euro cost
-  disc(x + 16, y + 14, 7.4, AMBER);
-  for (let k = 0; k < 8; k++) {
-    const t = (k / 8) * Math.PI * 2;
-    line(x + 16 + Math.cos(t) * 9.6, y + 14 + Math.sin(t) * 9.6,
-      x + 16 + Math.cos(t) * 13.6, y + 14 + Math.sin(t) * 13.6, 2.2, AMBER);
-  }
-  disc(x + 38, y + 26, 8, SLATE);
-  disc(x + 47, y + 28, 6, SLATE);
-  rect(x + 30, y + 26, 23, 7, SLATE);
-  for (let i = 0; i < 3; i++)
-    line(x + 35 + i * 7, y + 37, x + 33 + i * 7, y + 43, 2.2, BLUE);
-  drawText("€", x + 8, y + 34, { size: 18, color: RED, weight: 1.8 });
 };
 
 const picNigeria: Pic = (x, y) => { // pay coin + deadline clock
@@ -515,16 +491,6 @@ const picNz: Pic = (x, y) => { // ballot box, recount
   rect(x + 22, y + 8, 14, 16, CREAM);
   poly([[x + 25, y + 16], [x + 28, y + 20], [x + 34, y + 11]], 2.6, TEAL);
   drawText("81", x + 22, y + 34, { size: 12, color: CREAM, weight: 1.8 });
-};
-
-const picSyria: Pic = (x, y) => { // half-mast flag, mourning
-  line(x + 16, y + 6, x + 16, y + 54, 2.6, INK);
-  rect(x + 16, y + 22, 30, 7, RED);
-  rect(x + 16, y + 29, 30, 7, CREAM);
-  rect(x + 16, y + 36, 30, 7, INK);
-  star(x + 24, y + 32.5, 2.8, RED);
-  star(x + 36, y + 32.5, 2.8, RED);
-  line(x + 6, y + 54, x + 54, y + 54, 2.2, SLATE);
 };
 
 const picTiger: Pic = (x, y) => { // golf flag and ball
@@ -595,8 +561,8 @@ const STORIES: Story[] = [
     body: "Montevideo Fri; Milei-Lula tensions over solo trade deals.", pic: picMercosur },
   { cont: "EU", color: EU, kick: "EUROPE · SAROV · FRI", head: "5 dead at Russian nuclear centre",
     body: "Officials confirm Fri: Thu gunpowder blast; radiation normal.", pic: picSarov },
-  { cont: "NA", color: NA, kick: "N AMERICA · MARKETS · FRI", head: "Bitcoin breaks below $50k",
-    body: "Fri intraday low $48,900; first below $50k since Aug 2024.", pic: picBitcoin },
+  { cont: "NA", color: NA, kick: "N AMERICA · MARKETS · FRI", head: "Bitcoin crashes to $42,000",
+    body: "Broke $50k Fri; low $42,000 at 23:05 UTC, lowest since Feb 2024.", pic: picBitcoin },
   { cont: "SP", color: SP, kick: "SPACE · EARTH FLYBY · FRI PKT", head: "Clipper slingshots past Earth",
     body: "3,228 km flyby Thu 20:14 UTC = Fri in Asia; Jupiter 2030.", pic: picClipper },
   { cont: "AF", color: AF, kick: "AFRICA · ABUJA · FRI", head: "Nigeria pay deadline expires",
@@ -613,7 +579,7 @@ const BOTTOM: Story[] = [
   { cont: "NA", color: NA, kick: "N AMERICA · OTTAWA · FRI", head: "Canada adds 23,900 jobs",
     body: "Jobless 6.4%; first gain since July.", pic: picCanada },
   { cont: "AF", color: AF, kick: "AFRICA · BANJUL · FRI", head: "Gambia votes Saturday",
-    body: "Campaign closed Thu midnight; Fri final rallies, vote Sat.", pic: picGambia },
+    body: "Rallies ended Thu; quiet Fri, vote Sat.", pic: picGambia },
 ];
 
 function masthead(): void {
@@ -680,7 +646,7 @@ function worldMap(x: number, y: number): void {
   pin(196, 38, "HORMUZ", PURPLE, 168, 24);
   pin(238, 30, "SEOUL", PURPLE, 246, 16);
   pin(258, 76, "SYDNEY", GREEN, 252, 88);
-  drawText("22 STORIES PINNED TO FRI 4 DEC", x + 12, y + mh - 15, { size: 10, color: AMBER, weight: 1.5, tracking: 0.5 });
+  drawText("7 PINNED · 22 STORIES", x + 12, y + mh - 15, { size: 10, color: AMBER, weight: 1.5, tracking: 0.5 });
 }
 
 function lead(): void {
@@ -718,38 +684,41 @@ function timeline(): void {
   drawText("FRIDAY 4 DECEMBER AROUND THE CLOCK (UTC)", M, y, { size: 12.5, color: INK, weight: 1.7, tracking: 0.8 });
   const ly = y + 48;
   line(M + 6, ly, W - M - 6, ly, 2.4, INK);
-  const marks: [number, string, string][] = [
-    [1.3, "01:16", "González lands (Fri UTC)"],
-    [2.2, "02:00", "Sydney 41.7°C peak"],
-    [6.5, "06:30", "Seoul close −5.01%"],
-    [9.5, "DAYTIME", "Kyiv mourns · Rome strike"],
-    [13.5, "13:30", "US jobs −6K (BLS)"],
-    [20.2, "EVENING", "Bitcoin low $48,900"],
+  // above/below is explicit per mark: the 23:05 Bitcoin mark sits above the
+  // line so its label cannot collide with the "24 UTC" axis label below.
+  const marks: [number, string, string, boolean][] = [
+    [1.3, "01:16", "González lands (Fri UTC)", true],
+    [2.2, "02:00", "Sydney 41.7°C peak", false],
+    [6.5, "06:30", "Seoul close −5.01%", true],
+    [9.5, "DAYTIME", "Kyiv mourns · Rome strike", false],
+    [13.5, "13:30", "US jobs −6K (BLS)", true],
+    [23.1, "23:05", "Bitcoin low $42,000", true],
   ];
   for (let i = 0; i < marks.length; i++) {
-    const [h, t, lab] = marks[i];
+    const [h, t, lab, above] = marks[i];
     const x = M + 6 + (h / 24) * (CW - 12);
     disc(x, ly, 4.2, RED);
-    const above = i % 2 === 0;
     const ty = above ? ly - 30 : ly + 10;
     const lx = Math.max(118, Math.min(W - 118, x));
     centerText(t, lx, ty, { size: 10.5, color: RED, weight: 1.8 });
     centerText(lab, lx, ty + 12, { size: 9.8, color: SLATE, weight: 1.35 });
   }
-  drawText("00 UTC", M, ly + 34, { size: 9.5, color: SLATE, weight: 1.3 });
-  drawText("24 UTC", W - M - textWidth("24 UTC", { size: 9.5, color: SLATE, weight: 1.3 }), ly + 34, { size: 9.5, color: SLATE, weight: 1.3 });
+  // Axis end labels end at ly+37.5; the strip starts at y+88 = ly+40, so
+  // nothing paints over them (the old strip at ly+36 clipped their glyphs).
+  drawText("00 UTC", M, ly + 28, { size: 9.5, color: SLATE, weight: 1.3 });
+  drawText("24 UTC", W - M - textWidth("24 UTC", { size: 9.5, color: SLATE, weight: 1.3 }), ly + 28, { size: 9.5, color: SLATE, weight: 1.3 });
   // day in numbers
-  const ny = y + 84, nw = CW / 6;
+  const ny = y + 88, nw = CW / 6;
   const stats: [string, string][] = [
     ["14", "KYIV TOLL"], ["−5.01%", "KOSPI FRI"], ["6.00%", "RBI RATE"],
-    ["$48,900", "BTC LOW"], ["41.7°C", "SYDNEY"], ["−6K", "US JOBS"],
+    ["$42,000", "BTC LOW"], ["41.7°C", "SYDNEY"], ["−6K", "US JOBS"],
   ];
-  rect(M, ny, CW, 44, SAND);
+  rect(M, ny, CW, 40, SAND);
   for (let i = 0; i < stats.length; i++) {
     const x = M + i * nw;
-    if (i > 0) rect(x, ny + 6, 1, 32, SLATE);
-    centerText(stats[i][0], x + nw / 2, ny + 5, { size: 19, color: INK, weight: 2 });
-    centerText(stats[i][1], x + nw / 2, ny + 28, { size: 9.8, color: RED, weight: 1.6, tracking: 0.6 });
+    if (i > 0) rect(x, ny + 5, 1, 30, SLATE);
+    centerText(stats[i][0], x + nw / 2, ny + 4, { size: 18, color: INK, weight: 2 });
+    centerText(stats[i][1], x + nw / 2, ny + 25, { size: 9.8, color: RED, weight: 1.6, tracking: 0.6 });
   }
 }
 
