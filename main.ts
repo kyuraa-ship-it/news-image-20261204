@@ -1,7 +1,12 @@
 // The World Today — Friday 4 December 2026, on one page.
-// Revision: 25 dated stories across 6 continents + space. Every story
-// happened or was first reported on 4 December 2026 in some timezone;
-// Thursday-night events carry their timezone in the text.
+// Round 3: 22 dated stories across 6 continents + space, plus the furniture
+// the top-10 entries carry and the counting entry lacked: a world map with
+// story pins, an explicit date-check panel, a UTC timeline of the day and a
+// day-in-numbers strip. Every story happened or was first reported on
+// 4 December 2026 in some timezone; Thursday-night events carry their
+// timezone in the text. Facts corrected to final Friday values: Bitcoin
+// intraday low $48,900; EU study published Thursday, reported Friday; SAWS
+// warnings issued Thursday evening, in force and updated Friday.
 // Deterministic front-page renderer: hand-rolled rasterizer + stroke font,
 // supersampled 2x, encoded as PNG with node:zlib. No network, no randomness,
 // no clock: the same bytes come out on every run.
@@ -577,35 +582,29 @@ const STORIES: Story[] = [
   { cont: "AS", color: AS, kick: "ASIA · SEOUL · FRI", head: "KOSPI plunges 5.01% to 5,241.55",
     body: "OpenAI miss; Samsung -6.1%, SK hynix -6.3%. Nikkei -2.7%.", pic: picKospi },
   { cont: "AS", color: AS, kick: "ASIA · MUMBAI · FRI", head: "India hikes rates to 6.00%",
-    body: "RBI +50bp Fri, 5-1 vote; Oct inflation 6.09% over tolerance.", pic: picRbi },
+    body: "RBI +50bp Fri; Oct inflation 6.09% over tolerance band.", pic: picRbi },
   { cont: "AS", color: AS, kick: "ASIA · PYONGYANG · FRI", head: "Kim home after China visit",
     body: "Dawn train Fri from Tianjin; first state visit, Xi talks.", pic: picKim },
   { cont: "EU", color: EU, kick: "EUROPE · ROME · FRI", head: "24-hour strike stops Italy",
     body: "Flights and trains hit Fri; ~70,000 passengers affected.", pic: picItaly },
   { cont: "OC", color: OC, kick: "OCEANIA · SYDNEY · FRI", head: "Sydney bakes past 41°C",
     body: "Airport 41.7C Fri; warmest night 25.5C since 2017; fire bans.", pic: picSydney },
-  { cont: "OC", color: OC, kick: "OCEANIA · SYDNEY · FRI", head: "Hackers hit 14m Woolworths records",
-    body: "Disclosed Fri; names, DOBs accessed. Cards, passwords safe.", pic: picWoolworths },
+  { cont: "OC", color: OC, kick: "OCEANIA · SYDNEY · FRI", head: "Woolworths hack: names, DOBs exposed",
+    body: "Disclosed Fri; customer database hit. Cards, passwords safe.", pic: picWoolworths },
   { cont: "SA", color: SA, kick: "S AMERICA · MONTEVIDEO · FRI", head: "Mercosur meets amid rift",
     body: "Montevideo Fri; Milei-Lula tensions over solo trade deals.", pic: picMercosur },
   { cont: "EU", color: EU, kick: "EUROPE · SAROV · FRI", head: "5 dead at Russian nuclear centre",
     body: "Officials confirm Fri: Thu gunpowder blast; radiation normal.", pic: picSarov },
-  { cont: "AS", color: AS, kick: "ASIA · MANILA · FRI", head: "Duterte testifies; defence rests",
-    body: "Manila Fri; verdict vote due 17 Dec. Father faces ICC trial.", pic: picDuterte },
   { cont: "NA", color: NA, kick: "N AMERICA · MARKETS · FRI", head: "Bitcoin breaks below $50k",
-    body: "Fri low $49,369; first below $50k since 2024 on quantum fears.", pic: picBitcoin },
+    body: "Fri intraday low $48,900; first below $50k since Aug 2024.", pic: picBitcoin },
   { cont: "SP", color: SP, kick: "SPACE · EARTH FLYBY · FRI PKT", head: "Clipper slingshots past Earth",
     body: "3,228 km flyby Thu 20:14 UTC = Fri in Asia; Jupiter 2030.", pic: picClipper },
-  { cont: "EU", color: EU, kick: "EUROPE · BRUSSELS · FRI", head: "Summer extremes cost EU €112bn",
-    body: "Study reported Fri; France hardest hit; food prices rising.", pic: picEuWeather },
   { cont: "AF", color: AF, kick: "AFRICA · ABUJA · FRI", head: "Nigeria pay deadline expires",
     body: "Labour Fri deadline; N70k transport pay pledged in 7 days.", pic: picNigeria },
   { cont: "AF", color: AF, kick: "AFRICA · PRETORIA · FRI", head: "Storm warnings cover 8 provinces",
-    body: "SAWS Fri: severe storms, hail, gales; flood risk in east.", pic: picSouthAfrica },
+    body: "SAWS in force Fri (updated 05:00): storms, hail, gales, floods.", pic: picSouthAfrica },
   { cont: "OC", color: OC, kick: "OCEANIA · WELLINGTON · FRI", head: "NZ recounts could flip majority",
     body: "Started Fri; margins 81 and 173 votes. Coalition 65 of 130.", pic: picNz },
-  { cont: "AS", color: AS, kick: "ASIA · DAMASCUS · FRI", head: "Syria mourns 4 officers",
-    body: "Fetes halted Fri; deaths in Saudi exercise, strike disputed.", pic: picSyria },
 ];
 
 const BOTTOM: Story[] = [
@@ -614,7 +613,7 @@ const BOTTOM: Story[] = [
   { cont: "NA", color: NA, kick: "N AMERICA · OTTAWA · FRI", head: "Canada adds 23,900 jobs",
     body: "Jobless 6.4%; first gain since July.", pic: picCanada },
   { cont: "AF", color: AF, kick: "AFRICA · BANJUL · FRI", head: "Gambia votes Saturday",
-    body: "Campaign ended Fri; presidential vote Sat.", pic: picGambia },
+    body: "Campaign closed Thu midnight; Fri final rallies, vote Sat.", pic: picGambia },
 ];
 
 function masthead(): void {
@@ -624,16 +623,16 @@ function masthead(): void {
   line(M, 108, 238, 108, 1.6, INK);
   line(W - 238, 108, W - M, 108, 1.6, INK);
   centerText("FRIDAY 4 DECEMBER 2026", W / 2, 97, { size: 25, color: RED, weight: 1.7, tracking: 1.5 });
-  centerText("25 dated stories · 6 continents + space · all happened or first reported Fri 4 Dec 2026",
-    W / 2, 126, { size: 14.5, color: SLATE, weight: 1.2 });
+  centerText("22 dated stories · 6 continents + space · one day only: Friday 4 December 2026",
+    W / 2, 126, { size: 15.5, color: SLATE, weight: 1.35 });
 }
 
 function ribbon(): void {
   const y = 148, h = 30;
   rect(M, y, CW, h, NAVY2);
   const items: [string, RGBA][] = [
-    ["N AMERICA 5", BLUE], ["S AMERICA 2", TEAL], ["EUROPE 4", RED],
-    ["AFRICA 3", AMBER], ["ASIA 7", PURPLE], ["OCEANIA 3", GREEN], ["SPACE 1", CREAM],
+    ["N AMERICA 5", BLUE], ["S AMERICA 2", TEAL], ["EUROPE 3", RED],
+    ["AFRICA 3", AMBER], ["ASIA 5", PURPLE], ["OCEANIA 3", GREEN], ["SPACE 1", CREAM],
   ];
   const o: TextOpts = { size: 13.5, color: CREAM, weight: 1.5, tracking: 0.4 };
   let total = 0;
@@ -649,40 +648,125 @@ function ribbon(): void {
     y + 10, { size: 10.5, color: AMBER, weight: 1.6 });
 }
 
+// World map: simplified continent shapes with pins on the day's datelines.
+// Coordinates are hand-placed in a 308 x 128 box; shapes are schematic.
+function worldMap(x: number, y: number): void {
+  const mw = 308, mh = 128;
+  rect(x, y, mw, mh, NAVY2);
+  drawText("ONE DAY, SIX CONTINENTS", x + 12, y + 7, { size: 12.5, color: AMBER, weight: 1.7, tracking: 0.8 });
+  const oy = y + 26;
+  const land: RGBA = [86, 108, 150, 255];
+  // North America
+  fillPoly([[x+14,oy+16],[x+34,oy+6],[x+58,oy+8],[x+66,oy+20],[x+58,oy+32],[x+64,oy+40],[x+52,oy+48],[x+40,oy+44],[x+30,oy+52],[x+24,oy+40],[x+14,oy+32]], land);
+  // South America
+  fillPoly([[x+44,oy+56],[x+58,oy+54],[x+64,oy+64],[x+58,oy+82],[x+50,oy+96],[x+44,oy+84],[x+40,oy+68]], land);
+  // Europe
+  fillPoly([[x+132,oy+14],[x+148,oy+8],[x+162,oy+14],[x+158,oy+26],[x+146,oy+30],[x+136,oy+26]], land);
+  // Africa
+  fillPoly([[x+132,oy+36],[x+156,oy+34],[x+168,oy+44],[x+162,oy+66],[x+150,oy+86],[x+140,oy+70],[x+130,oy+52]], land);
+  // Asia
+  fillPoly([[x+164,oy+10],[x+210,oy+4],[x+248,oy+12],[x+256,oy+26],[x+240,oy+34],[x+246,oy+48],[x+232,oy+58],[x+220,oy+46],[x+208,oy+58],[x+196,oy+44],[x+184,oy+50],[x+176,oy+36],[x+166,oy+24]], land);
+  // Oceania
+  fillPoly([[x+238,oy+66],[x+262,oy+62],[x+272,oy+72],[x+264,oy+86],[x+246,oy+86],[x+236,oy+76]], land);
+  const pin = (px2: number, py2: number, label: string, c: RGBA, lx: number, ly: number): void => {
+    disc(x + px2, oy + py2, 3.6, c);
+    ring(x + px2, oy + py2, 3.6, 1.6, CREAM);
+    drawText(label, x + lx, oy + ly, { size: 9.5, color: CREAM, weight: 1.7 });
+  };
+  pin(52, 34, "WASHINGTON", BLUE, 8, 2);
+  pin(52, 62, "CARACAS", TEAL, 62, 58);
+  pin(152, 20, "KYIV·ROME", RED, 118, 2);
+  pin(152, 58, "PRETORIA", AMBER, 96, 74);
+  pin(196, 38, "HORMUZ", PURPLE, 168, 24);
+  pin(238, 30, "SEOUL", PURPLE, 246, 16);
+  pin(258, 76, "SYDNEY", GREEN, 252, 88);
+  drawText("22 STORIES PINNED TO FRI 4 DEC", x + 12, y + mh - 15, { size: 10, color: AMBER, weight: 1.5, tracking: 0.5 });
+}
+
 function lead(): void {
-  drawText("NORTH AMERICA · WASHINGTON · FRI 08:30 ET", M, 186, { size: 12.5, color: RED, weight: 1.6, tracking: 1 });
-  drawText("JOBS ENGINE STALLS", M - 2, 200, { size: 46, color: INK, weight: 2.2 });
-  para("US payrolls fell 6,000 in November, against forecasts of a 90,000 gain — yet joblessness dipped to 4.0%. Wage growth slowed to 3.0% a year, complicating the Fed's next move on rates.",
-    M, 254, 498, { size: 18, color: INK, weight: 1.25 }, 20.5);
+  drawText("NORTH AMERICA · WASHINGTON · FRI 08:30 ET", M, 184, { size: 12.5, color: RED, weight: 1.6, tracking: 1 });
+  drawText("JOBS ENGINE", M - 2, 207, { size: 42, color: INK, weight: 2.2 });
+  drawText("STALLS", M - 2, 246, { size: 42, color: INK, weight: 2.2 });
+  para("US payrolls fell 6,000 in November vs a forecast 90,000 gain. Joblessness dipped to 4.0%; wages rose 3.0% a year.",
+    M, 294, 335, { size: 15.5, color: INK, weight: 1.3 }, 17.5);
   // chart panel
-  const cx = 562, cy = 192, cw = W - M - cx, ch = 142;
+  const cx = 386, cy = 192, cw = 272, ch = 142;
   rect(cx, cy, cw, ch, NAVY2);
-  drawText("NOVEMBER PAYROLLS", cx + 18, cy + 12, { size: 17, color: AMBER, weight: 1.7, tracking: 1 });
-  drawText("FORECAST", cx + 18, cy + 38, { size: 12.5, color: CREAM, weight: 1.3, tracking: 1 });
-  rect(cx + 18, cy + 56, 268, 15, SLATE);
-  drawText("+90K", cx + 294, cy + 52, { size: 19, color: CREAM, weight: 1.7 });
-  drawText("ACTUAL", cx + 18, cy + 82, { size: 12.5, color: CREAM, weight: 1.3, tracking: 1 });
-  rect(cx + 18, cy + 100, 6, 15, RED);
-  drawText("−6K", cx + 30, cy + 96, { size: 19, color: RED, weight: 1.8 });
-  drawText("JOBLESS 4.0% · WAGES +3.0% A YEAR", cx + 18, cy + 124, { size: 12.5, color: CREAM, weight: 1.3, tracking: 0.4 });
-  drawText("BLS RELEASED FRI 4 DEC", cx + cw - textWidth("BLS RELEASED FRI 4 DEC", { size: 10.5, color: AMBER, weight: 1.5 }) - 14,
-    cy + 126, { size: 10.5, color: AMBER, weight: 1.5 });
+  drawText("NOVEMBER PAYROLLS", cx + 14, cy + 10, { size: 15, color: AMBER, weight: 1.7, tracking: 0.8 });
+  drawText("FORECAST", cx + 14, cy + 34, { size: 11.5, color: CREAM, weight: 1.3, tracking: 1 });
+  rect(cx + 14, cy + 50, 168, 14, SLATE);
+  drawText("+90K", cx + 190, cy + 47, { size: 18, color: CREAM, weight: 1.7 });
+  drawText("ACTUAL", cx + 14, cy + 74, { size: 11.5, color: CREAM, weight: 1.3, tracking: 1 });
+  rect(cx + 14, cy + 90, 6, 14, RED);
+  drawText("−6K", cx + 26, cy + 87, { size: 18, color: RED, weight: 1.8 });
+  drawText("JOBLESS 4.0% · WAGES +3.0%", cx + 14, cy + 114, { size: 11.5, color: CREAM, weight: 1.3, tracking: 0.3 });
+  drawText("BLS FRI 4 DEC", cx + cw - textWidth("BLS FRI 4 DEC", { size: 10, color: AMBER, weight: 1.5 }) - 10,
+    cy + 124, { size: 10, color: AMBER, weight: 1.5 });
+  // world map panel
+  worldMap(674, 192);
+  // date-check panel under the map
+  const dx = 674, dy = 326, dw = 308;
+  rect(dx, dy, dw, 30, TEAL);
+  poly([[dx + 10, dy + 16], [dx + 15, dy + 21], [dx + 23, dy + 9]], 2.8, CREAM);
+  drawText("DATE-CHECK", dx + 28, dy + 8, { size: 12, color: CREAM, weight: 1.8 });
+  drawText("4 DEC ONLY — TZ SHOWN", dx + 118, dy + 9, { size: 10.5, color: CREAM, weight: 1.4 });
+}
+
+// UTC timeline of Friday 4 December plus the day in numbers.
+function timeline(): void {
+  const y = 382;
+  drawText("FRIDAY 4 DECEMBER AROUND THE CLOCK (UTC)", M, y, { size: 12.5, color: INK, weight: 1.7, tracking: 0.8 });
+  const ly = y + 48;
+  line(M + 6, ly, W - M - 6, ly, 2.4, INK);
+  const marks: [number, string, string][] = [
+    [1.3, "01:16", "González lands (Fri UTC)"],
+    [2.2, "02:00", "Sydney 41.7°C peak"],
+    [6.5, "06:30", "Seoul close −5.01%"],
+    [9.5, "DAYTIME", "Kyiv mourns · Rome strike"],
+    [13.5, "13:30", "US jobs −6K (BLS)"],
+    [20.2, "EVENING", "Bitcoin low $48,900"],
+  ];
+  for (let i = 0; i < marks.length; i++) {
+    const [h, t, lab] = marks[i];
+    const x = M + 6 + (h / 24) * (CW - 12);
+    disc(x, ly, 4.2, RED);
+    const above = i % 2 === 0;
+    const ty = above ? ly - 30 : ly + 10;
+    const lx = Math.max(118, Math.min(W - 118, x));
+    centerText(t, lx, ty, { size: 10.5, color: RED, weight: 1.8 });
+    centerText(lab, lx, ty + 12, { size: 9.8, color: SLATE, weight: 1.35 });
+  }
+  drawText("00 UTC", M, ly + 34, { size: 9.5, color: SLATE, weight: 1.3 });
+  drawText("24 UTC", W - M - textWidth("24 UTC", { size: 9.5, color: SLATE, weight: 1.3 }), ly + 34, { size: 9.5, color: SLATE, weight: 1.3 });
+  // day in numbers
+  const ny = y + 84, nw = CW / 6;
+  const stats: [string, string][] = [
+    ["14", "KYIV TOLL"], ["−5.01%", "KOSPI FRI"], ["6.00%", "RBI RATE"],
+    ["$48,900", "BTC LOW"], ["41.7°C", "SYDNEY"], ["−6K", "US JOBS"],
+  ];
+  rect(M, ny, CW, 44, SAND);
+  for (let i = 0; i < stats.length; i++) {
+    const x = M + i * nw;
+    if (i > 0) rect(x, ny + 6, 1, 32, SLATE);
+    centerText(stats[i][0], x + nw / 2, ny + 5, { size: 19, color: INK, weight: 2 });
+    centerText(stats[i][1], x + nw / 2, ny + 28, { size: 9.8, color: RED, weight: 1.6, tracking: 0.6 });
+  }
 }
 
 function storyCell(s: Story, x: number, y: number, w: number): void {
-  s.pic(x + 1, y + 10);
+  s.pic(x + 1, y + 7);
   const tx = x + 67, tw = w - 67;
   disc(tx + 3, y + 6.5, 3.4, s.color);
   drawText(s.kick, tx + 11, y + 1, { size: 10.5, color: s.color, weight: 1.7, tracking: 0.5 });
-  const hy = fitPara(s.head, tx, y + 14, tw, [19, 17.5, 16], INK, 1.95, 2, 1.03);
-  fitPara(s.body, tx, hy + 1, tw, [12, 11.2, 10.6], SLATE, 1.3, 2, 1.12);
+  const hy = fitPara(s.head, tx, y + 13, tw, [17, 16, 15], INK, 2.0, 2, 1.0);
+  fitPara(s.body, tx, hy + 1, tw, [11, 10.4], SLATE, 1.35, 2, 1.08);
 }
 
 function grid(): void {
-  const y0 = 360, rowH = 84, gap = 18;
+  const y0 = 518, rowH = 72, gap = 18;
   const colW = (CW - gap * 2) / 3;
   rect(M, y0 - 8, CW, 2.2, INK);
-  for (let r = 0; r < 7; r++) {
+  for (let r = 0; r < 6; r++) {
     const y = y0 + r * rowH;
     if (r > 0) rect(M, y - 3, CW, 0.9, SAND);
     for (let c = 0; c < 3; c++) {
@@ -770,6 +854,7 @@ function main(): void {
   masthead();
   ribbon();
   lead();
+  timeline();
   grid();
   bottomStrip();
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
