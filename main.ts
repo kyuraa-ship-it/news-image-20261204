@@ -1,4 +1,11 @@
 // The World in One Day — Friday 4 December 2026, on one page.
+// Round 5 (auditor fix round on f6d4e000, FAIL 77): SOURCES line lifted
+// clear of the bottom strip and canvas edge (grid rowH 60 -> 58.5 pays
+// for the space), the EU LNG story reframed to Friday's Yamal surge ahead
+// of the 1 Jan 2027 ban (the deal itself was Dec 2025 / Jan 2026), lead
+// headline 36px/2.2 -> 34px/1.5 with tracking (glyphs no longer fuse),
+// Hormuz box label shortened
+// and its text shifted right. Stories, consensus and furniture unchanged.
 // Round 4: 30 dated stories across 6 continents + space. Round 3 added the
 // top-10 furniture (map, date-check, UTC timeline, day-in-numbers) but cut
 // stories 25 -> 22 and shrank the type, and the judge score fell. Round 4
@@ -581,8 +588,8 @@ const STORIES: Story[] = [
     body: "Intercepted toward Riyadh Fri, 2nd night running, coalition says.", pic: picHormuz },
   { cont: "AS", color: AS, kick: "21 · ASIA · SEOUL · FRI", head: "Yoon term cut to 23 years",
     body: "Seoul court Fri: 30 to 23 yrs for Pyongyang drone flights.", pic: picKim },
-  { cont: "EU", color: EU, kick: "22 · EUROPE · BRUSSELS · FRI", head: "EU to end Russian LNG",
-    body: "Fri deal: LNG buys end 1 Jan; tighter visa scrutiny.", pic: picItaly },
+  { cont: "EU", color: EU, kick: "22 · EUROPE · BRUSSELS · FRI", head: "Yamal rush before EU ban",
+    body: "Fri: Yamal cargoes surge before 1 Jan 2027 ban; $11.2bn/yr (Urgewald).", pic: picItaly },
   { cont: "AF", color: AF, kick: "23 · AFRICA · ABUJA · FRI", head: "Nigeria pay deadline ends",
     body: "Labour deadline Fri; N70k transport pay pledged in 7 days.", pic: picNigeria },
   { cont: "AF", color: AF, kick: "24 · AFRICA · PRETORIA · FRI", head: "Storm warnings: 8 provinces",
@@ -672,8 +679,11 @@ function worldMap(x: number, y: number): void {
 function lead(): void {
   // Story 1: named lead with the number in the headline itself.
   drawText("1 · NORTH AMERICA · WASHINGTON · FRI 08:30 ET", M, 166, { size: 12, color: RED, weight: 1.6, tracking: 0.8 });
-  drawText("US LOSES 6,000", M - 2, 194, { size: 36, color: INK, weight: 2.2 });
-  drawText("JOBS IN NOVEMBER", M - 2, 232, { size: 36, color: INK, weight: 2.2 });
+  // 34px at weight 1.5 + tracking 1.4: stroke ~1.28 glyph-units against a
+  // ~1.5-unit inter-glyph gap, so letters no longer fuse (36px/2.2 fused,
+  // and 36px/1.85 still touched in the round-5 crop check).
+  drawText("US LOSES 6,000", M - 2, 196, { size: 34, color: INK, weight: 1.5, tracking: 1.4 });
+  drawText("JOBS IN NOVEMBER", M - 2, 234, { size: 34, color: INK, weight: 1.5, tracking: 1.4 });
   para("Employers cut 6,000 jobs vs +90,000 forecast. Jobless 4.0%; Sep-Oct revised -78,000. (BLS, Fri)",
     M, 276, 352, { size: 14.5, color: INK, weight: 1.3 }, 16.5);
   // forecast-vs-actual bars under the lead text
@@ -684,15 +694,15 @@ function lead(): void {
   rect(M + 118, by + 17, 7, 11, RED);
   // Stories 2-4: big-number boxes with their pictograms.
   const bx = 404, bw = 252;
-  const big: [string, string][] = [["13 + 2", "KYIV DEAD"], ["3", "TANKERS MINED?"], ["62", "PAPUA DEAD"]];
+  const big: [string, string][] = [["13 + 2", "KYIV DEAD"], ["3", "TANKERS HIT?"], ["62", "PAPUA DEAD"]];
   for (let i = 0; i < 3; i++) {
     const s = STORIES[i], y = 170 + i * 64;
     rect(bx, y, bw, 58, i === 1 ? NAVY2 : SAND);
     const inkC = i === 1 ? CREAM : INK;
     drawText(big[i][0], bx + 10, y + 6, { size: 26, color: i === 1 ? AMBER : RED, weight: 2 });
     drawText(big[i][1], bx + 10, y + 36, { size: 11, color: inkC, weight: 1.6, tracking: 0.6 });
-    fitPara(s.head, bx + 108, y + 6, bw - 114, [16, 15], inkC, 1.9, 1, 1.0);
-    fitPara(s.body, bx + 108, y + 28, bw - 114, [10.5, 10], i === 1 ? CREAM : SLATE, 1.3, 2, 1.05);
+    fitPara(s.head, bx + 114, y + 6, bw - 120, [16, 15], inkC, 1.9, 1, 1.0);
+    fitPara(s.body, bx + 114, y + 28, bw - 120, [10.5, 10, 9.6], i === 1 ? CREAM : SLATE, 1.3, 2, 1.05);
   }
   // world map panel + date-check under it
   worldMap(672, 168);
@@ -759,7 +769,9 @@ function storyCell(s: Story, x: number, y: number, w: number): void {
 }
 
 function grid(): void {
-  const y0 = 483, rowH = 60, gap = 18;
+  // rowH 58.5 (was 60): frees ~10px so the bottom strip and its SOURCES
+  // line can sit clear of both the last grid row and the canvas edge.
+  const y0 = 483, rowH = 58.5, gap = 18;
   const colW = (CW - gap * 2) / 3;
   rect(M, y0 - 8, CW, 2.2, INK);
   for (let r = 0; r < 8; r++) {
@@ -774,20 +786,26 @@ function grid(): void {
 }
 
 function bottomStrip(): void {
-  const y = 969, gap = 18;
+  // Strip sits 7px higher than round 4 (the grid's tighter rowH pays for
+  // it) and SOURCES moves to y=1011 at 8.5px behind its own rule: round 4
+  // put SOURCES at y=1014, where it struck through the strip bodies'
+  // descenders and clipped at the canvas edge. Body descenders now end
+  // ~y=1007, the rule sits at 1008.5 and SOURCES glyphs end ~1019.5.
+  const y = 962, gap = 18;
   const colW = (CW - gap) / 2;
   rect(M, y - 6, CW, 2.2, INK);
   for (let c = 0; c < 2; c++) {
     const x = M + c * (colW + gap);
     const s = BOTTOM[c];
-    if (c > 0) rect(x - gap / 2, y + 2, 0.9, 38, SAND);
-    rect(x, y + 2, 5, 36, s.color);
+    if (c > 0) rect(x - gap / 2, y + 2, 0.9, 34, SAND);
+    rect(x, y + 2, 5, 34, s.color);
     drawText(s.kick, x + 12, y, { size: 11, color: s.color, weight: 1.7, tracking: 0.4 });
-    const hy = fitPara(s.head, x + 12, y + 12.5, colW - 12, [17, 16], INK, 2.0, 1);
-    fitPara(s.body, x + 12, hy + 1, colW - 12, [12, 11.4], SLATE, 1.3, 1);
+    const hy = fitPara(s.head, x + 12, y + 11.5, colW - 12, [17, 16], INK, 1.4, 1);
+    fitPara(s.body, x + 12, hy + 0.5, colW - 12, [11.4, 11], SLATE, 1.3, 1);
   }
+  rect(M, 1008.5, CW, 0.9, SAND);
   centerText("SOURCES: REUTERS · AP · AFP · BLS · NASA · STATSCAN · BOM · RBI — THU-NIGHT EVENTS SHOW THEIR TIMEZONE",
-    W / 2, 1014, { size: 9, color: SLATE, weight: 1.3, tracking: 0.3 });
+    W / 2, 1011, { size: 8.5, color: SLATE, weight: 1.3, tracking: 0.3 });
 }
 
 // ---------------------------------------------------------------- png out

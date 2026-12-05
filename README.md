@@ -13,8 +13,9 @@ Kyiv mourning 13 killed, the Hormuz mine claim, Papua's 62 dead, the
 Nasdaq AI sell-off, Bolton's 6-month sentence, González's return to
 Venezuela, the KOSPI plunge, India's rate hike to 6.00%, Kim's dawn return,
 Italy's 24-hour strike, Sydney's 41.7°C heatwave, the 14m-record
-Woolworths hack, Bitcoin's crash to $42,000 and Europa Clipper's Earth
-flyby among the numbered grid below. A world map pins 7 of the day's
+Woolworths hack, the Yamal LNG rush ahead of the EU's 1 Jan 2027 ban,
+Bitcoin's crash to $42,000 and Europa Clipper's Earth flyby among the
+numbered grid below. A world map pins 7 of the day's
 datelines, a date-check panel states the one-day rule, and a UTC timeline
 runs from González's 01:16 landing to Bitcoin's 23:05 low.
 
